@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VentureScope AI - Static Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-primary': '#0D1B2A',
+              'brand-secondary': '#1B263B',
+              'brand-accent': '#415A77',
+              'brand-light': '#778DA9',
+              'brand-text': '#E0E1DD',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0, transform: 'translateY(10px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' },
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.7s ease-out forwards',
+            }
+          },
+        },
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.20.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-brand-primary">
+    <div class="min-h-screen bg-brand-primary font-sans text-brand-text">
+      <!-- Header -->
+      <header class="bg-brand-secondary/50 backdrop-blur-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <div class="flex items-center space-x-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+              <h1 class="text-2xl font-bold text-brand-text">VentureScope AI</h1>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Left Column: Input Form -->
+          <div class="lg:col-span-4 xl:col-span-3">
+            <div class="bg-brand-secondary p-6 rounded-xl shadow-lg sticky top-24">
+              <h2 class="text-xl font-bold mb-4 text-cyan-400">Startup Details</h2>
+              <form class="space-y-4">
+                <div>
+                  <label for="companyName" class="block text-sm font-medium text-brand-light">Company Name</label>
+                  <input type="text" id="companyName" name="companyName" value="QuantumLeap AI" class="mt-1 block w-full bg-brand-accent/50 border-brand-accent rounded-md shadow-sm py-2 px-3 text-brand-text placeholder-brand-light/70 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500" readonly>
+                </div>
+                <div>
+                  <label for="companyWebsite" class="block text-sm font-medium text-brand-light">Company Website</label>
+                  <input type="url" id="companyWebsite" name="companyWebsite" value="https://quantumleap.ai" class="mt-1 block w-full bg-brand-accent/50 border-brand-accent rounded-md shadow-sm py-2 px-3 text-brand-text placeholder-brand-light/70 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500" readonly>
+                </div>
+                <div>
+                  <label for="founderInfo" class="block text-sm font-medium text-brand-light">Founder(s) Info</label>
+                  <textarea id="founderInfo" name="founderInfo" rows="3" class="mt-1 block w-full bg-brand-accent/50 border-brand-accent rounded-md shadow-sm py-2 px-3 text-brand-text placeholder-brand-light/70 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500" readonly>Dr. Anya Sharma, ex-Google Brain researcher specializing in neural network optimization. Ben Carter, 2x founder with a successful exit in the SaaS space.</textarea>
+                </div>
+                <div>
+                  <label for="pitchDeck" class="block text-sm font-medium text-brand-light">Pitch Deck / Business Plan Text</label>
+                  <textarea id="pitchDeck" name="pitchDeck" rows="8" class="mt-1 block w-full bg-brand-accent/50 border-brand-accent rounded-md shadow-sm py-2 px-3 text-brand-text placeholder-brand-light/70 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500" readonly>QuantumLeap AI is developing a novel generative AI platform for automated drug discovery. Our proprietary model, 'Synapse-2', can predict molecular interactions with 95% accuracy, reducing pre-clinical trial times by up to 60%. We are targeting the $50B pharmaceutical R&D market. We are seeking a $2M seed round to expand our research team and secure pilot programs with two major pharmaceutical partners.</textarea>
+                </div>
+                <button type="button" disabled class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-brand-primary bg-cyan-400 disabled:bg-brand-accent disabled:cursor-not-allowed transition-colors">
+                  Generate Analysis
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Column: Analysis Display -->
+          <div class="lg:col-span-8 xl:col-span-9">
+            <div class="bg-brand-secondary rounded-xl shadow-lg p-6 min-h-[calc(100vh-200px)]">
+              <div class="space-y-8 animate-fade-in" style="animation-fill-mode: both;">
+                <!-- Summary Section -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 bg-brand-primary/50 p-6 rounded-lg">
+                  <div class="relative w-32 h-32 flex-shrink-0">
+                    <svg class="w-full h-full" viewBox="0 0 100 100">
+                      <circle class="text-brand-accent" stroke-width="10" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50"></circle>
+                      <circle class="stroke-green-400" stroke-width="10" stroke-dasharray="282.74" stroke-dashoffset="50.89" stroke-linecap="round" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50" transform="rotate(-90 50 50)"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="text-3xl font-bold text-brand-text">82</span>
+                    </div>
+                  </div>
+                  <div class="flex-1 text-center sm:text-left">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-brand-text mb-2">Investment Memo</h2>
+                    <p class="text-brand-light">QuantumLeap AI presents a compelling investment opportunity, characterized by a technically strong founding team targeting a large, high-value market with a potentially disruptive technology. Key risks are centered on the long sales cycles in pharma and nascent competitive threats from other well-funded AI startups.</p>
+                  </div>
+                </div>
+                
+                <!-- Analysis Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                  <!-- Card 1: Market Opportunity -->
+                  <div class="bg-brand-primary/50 rounded-lg p-5 flex flex-col space-y-4 shadow-md">
+                    <div>
+                      <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-lg font-semibold text-brand-text">Market Opportunity</h3>
+                        <span class="font-bold text-lg">9<span class="text-sm text-brand-light">/10</span></span>
+                      </div>
+                      <div class="w-full bg-brand-accent/50 rounded-full h-2.5"><div class="h-2.5 rounded-full bg-green-500" style="width: 90%;"></div></div>
+                    </div>
+                    <p class="text-sm text-brand-light flex-grow">The pharmaceutical R&D market is vast and notoriously inefficient. An AI solution that significantly cuts down pre-clinical timelines addresses a critical, high-value pain point.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-brand-accent/50">
+                      <div>
+                        <h4 class="font-semibold text-green-400 mb-2">Pros</h4>
+                        <ul class="space-y-2">
+                          <li class="flex items-start space-x-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg><span class="text-sm text-brand-light">Large TAM ($50B+).</span></li>
+                          <li class="flex items-start space-x-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg><span class="text-sm text-brand-light">Clear, quantifiable value proposition.</span></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 class="font-semibold text-red-400 mb-2">Cons</h4>
+                        <ul class="space-y-2">
+                          <li class="flex items-start space-x-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1.707-10.293a1 1 0 00-1.414 1.414L8.586 10l-1.707 1.707a1 1 0 101.414 1.414L10 11.414l1.707 1.707a1 1 0 101.414-1.414L11.414 10l1.707-1.707a1 1 0 00-1.414-1.414L10 8.586 8.293 7.707z" clip-rule="evenodd" /></svg><span class="text-sm text-brand-light">High regulatory hurdles.</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: Product & Technology -->
+                  <div class="bg-brand-primary/50 rounded-lg p-5 flex flex-col space-y-4 shadow-md">
+                    <div>
+                      <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-lg font-semibold text-brand-text">Product & Technology</h3>
+                        <span class="font-bold text-lg">8<span class="text-sm text-brand-light">/10</span></span>
+                      </div>
+                      <div class="w-full bg-brand-accent/50 rounded-full h-2.5"><div class="h-2.5 rounded-full bg-green-500" style="width: 80%;"></div></div>
+                    </div>
+                    <p class="text-sm text-brand-light flex-grow">The proprietary 'Synapse-2' model appears to be a core asset. The claimed 95% accuracy is a significant technological moat if defensible and validated externally.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-brand-accent/50">
+                      <div>
+                        <h4 class="font-semibold text-green-400 mb-2">Pros</h4>
+                        <ul class="space-y-2">
+                          <li class="flex items-start space-x-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg><span class="text-sm text-brand-light">Strong technical IP.</span></li>
+                          <li class="flex items-start space-x-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg><span class="text-sm text-brand-light">Potential for network effects with more data.</span></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 class="font-semibold text-red-400 mb-2">Cons</h4>
+                        <ul class="space-y-2">
+                           <li class="flex items-start space-x-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1.707-10.293a1 1 0 00-1.414 1.414L8.586 10l-1.707 1.707a1 1 0 101.414 1.414L10 11.414l1.707 1.707a1 1 0 101.414-1.414L11.414 10l1.707-1.707a1 1 0 00-1.414-1.414L10 8.586 8.293 7.707z" clip-rule="evenodd" /></svg><span class="text-sm text-brand-light">Claims need third-party validation.</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Card 3: Team Assessment -->
+                  <div class="bg-brand-primary/50 rounded-lg p-5 flex flex-col space-y-4 shadow-md">
+                    <div>
+                      <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-lg font-semibold text-brand-text">Team Assessment</h3>
+                        <span class="font-bold text-lg">9<span class="text-sm text-brand-light">/10</span></span>
+                      </div>
+                      <div class="w-full bg-brand-accent/50 rounded-full h-2.5"><div class="h-2.5 rounded-full bg-green-500" style="width: 90%;"></div></div>
+                    </div>
+                    <p class="text-sm text-brand-light flex-grow">The founding team blends deep technical expertise with proven entrepreneurial experience. Dr. Sharma's background is a perfect fit, and Carter's prior exit signals execution capability.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-brand-accent/50">
+                      <div>
+                        <h4 class="font-semibold text-green-400 mb-2">Pros</h4>
+                        <ul class="space-y-2">
+                          <li class="flex items-start space-x-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg><span class="text-sm text-brand-light">World-class technical founder.</span></li>
+                          <li class="flex items-start space-x-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg><span class="text-sm text-brand-light">Serial entrepreneur with a past exit.</span></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 class="font-semibold text-red-400 mb-2">Cons</h4>
+                        <ul class="space-y-2">
+                           <li class="flex items-start space-x-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1.707-10.293a1 1 0 00-1.414 1.414L8.586 10l-1.707 1.707a1 1 0 101.414 1.414L10 11.414l1.707 1.707a1 1 0 101.414-1.414L11.414 10l1.707-1.707a1 1 0 00-1.414-1.414L10 8.586 8.293 7.707z" clip-rule="evenodd" /></svg><span class="text-sm text-brand-light">Team is small, missing key sales hires.</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Data Sources -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 text-cyan-400">Data Sources</h3>
+                    <div class="bg-brand-primary/50 p-4 rounded-lg">
+                        <ul class="space-y-2">
+                            <li class="truncate">
+                                <a href="#" class="flex items-center space-x-2 text-sm text-brand-light hover:text-cyan-400 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"></path></svg>
+                                <span class="truncate">Crunchbase: QuantumLeap AI Company Profile</span>
+                                </a>
+                            </li>
+                            <li class="truncate">
+                                <a href="#" class="flex items-center space-x-2 text-sm text-brand-light hover:text-cyan-400 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"></path></svg>
+                                <span class="truncate">TechCrunch: "The Next Wave of AI in Biotech"</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
